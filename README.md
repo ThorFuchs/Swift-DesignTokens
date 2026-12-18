@@ -21,7 +21,30 @@ Swift-Fonts ─→ Swift-Typography ─┐
                Swift-Color ──────┴→ Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagrams
 ```
 
-## Status
+## Resolver
 
-Scaffold: `TokenPath`, `TokenValue` (colour, dimension, number, font, paint)
-and `Theme`. The DTCG resolver follows.
+```swift
+import DesignTokens
+
+let theme = try DTCGResolver.candidate().resolve(context: ["theme": "midnight"])
+let roles = try StyleBindings.candidate()
+theme.color(roles.roleBindings["background"]!)   // #222D36
+roles.categoricalPalette(in: theme)               // three colours, in order
+```
+
+| Type | Purpose |
+|---|---|
+| `DTCGResolver` | Bounded DTCG 2025.10 resolver: sets, modifiers, aliases, type checks |
+| `Theme` | Resolved values by `TokenPath` |
+| `TokenValue` | Colour, dimension, number, font, paint, font family, weight, stroke style, typography |
+| `StyleBindings` | Style roles shared by all engines and the categorical palette order |
+| `JSONValue` | Open JSON for token documents, also used by the catalogue in Swift-Diagrams |
+
+The resolver supports local `#/sets/…` and `#/modifiers/…` references,
+explicit `$type` on every token, type-preserving overrides and `{alias}`
+values with cycle and type checks. It rejects anything else rather than
+approximating it.
+
+The bundled candidate themes (`editorial`, `midnight`) come from the X07B
+style spike of the VizDocs catalogue. They are candidates, not a curated
+release.
