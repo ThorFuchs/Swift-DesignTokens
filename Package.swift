@@ -24,7 +24,7 @@ let package = Package(
             .product(name: "Typography", package: "Swift-Typography"),
             .product(name: "ColorKit", package: "Swift-Color"),
             .product(name: "Paint", package: "Swift-Color"),
-        ]),
+        ], resources: [.copy("Resources")]),
         .testTarget(name: "DesignTokensTests", dependencies: ["DesignTokens"]),
     ],
     swiftLanguageModes: [.v6]
