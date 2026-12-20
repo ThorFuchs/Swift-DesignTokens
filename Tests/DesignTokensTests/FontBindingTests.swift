@@ -61,9 +61,8 @@ private let cascadiaRegular = "7498d9174e5d41203ed3025415ee5a19069f4bb87b0682859
     #expect(failure("font.missing", FontBinding(.selector("sans.source"))) == .missingToken("font.missing"))
     #expect(failure("primitive.font.sizeBody", FontBinding(.selector("sans.source"))) == .notTypography("primitive.font.sizeBody"))
     #expect(failure("font.body", FontBinding(.selector("sans.nope"))) == .selection("font.body", .unknown(.selector("sans.nope"))))
-    #expect(failure("font.body", FontBinding(.selector("sans.plex"))) == .selection("font.body", .sourceOnly(familyID: "ibm-plex-sans")))
-    #expect(failure("font.body", FontBinding(.selector("blackletter.fraktur"))) ==
-            .selection("font.body", .catalogOnly(familyID: "unifrakturmaguntia")))
+    // Source-only and catalogue-only depend on the Fonts projection: see
+    // availabilityFailuresFollowTheQualifiedProjection.
     // The display label is not a family ID or selector.
     #expect(failure("font.body", FontBinding(.familyID("Source Sans 3"))) == .selection("font.body", .unknown(.familyID("Source Sans 3"))))
     // Cascadia Mono has no italic: no synthesized slant, no other face.
@@ -105,4 +104,34 @@ private let cascadiaRegular = "7498d9174e5d41203ed3025415ee5a19069f4bb87b0682859
     #expect(throws: DecodingError.self) { try JSONDecoder().decode(FontBindings.self, from: bad) }
     let ambiguous = Data(#"{"version":1,"status":"x","bindings":{"font.body":{"query":{"selector":"a","familyID":"b"}}}}"#.utf8)
     #expect(throws: DecodingError.self) { try JSONDecoder().decode(FontBindings.self, from: ambiguous) }
+}
+
+/// Availability belongs to one concrete Swift-Fonts projection, not to the catalogue
+/// revision string (`R1-VENDOR-R0` names several). Expected token-level failures per
+/// qualified projection; an unqualified projection fails with what it observed.
+@Test func availabilityFailuresFollowTheQualifiedProjection() throws {
+    let theme = try DTCGResolver.typographyCandidate().resolve()
+    let resolver = try FaceResolver.bundled()
+    func failure(_ binding: FontBinding) -> TypographyResolutionError? {
+        let b = FontBindings(status: "test", bindings: ["font.body": binding])
+        do { _ = try theme.resolveTypography("font.body", bindings: b, resolver: resolver); return nil } catch { return error }
+    }
+    // Catalogue commit → expected selection failure for blackletter.fraktur / unifrakturmaguntia.
+    let fraktur: [String: FaceSelectionError] = [
+        "1596d6f5b09612328fab4e9645de18bae17cd426": .catalogOnly(familyID: "unifrakturmaguntia"),  // Fonts 3c2d246
+        "a4f741a3428c8ba9ad45f51a83100c1390039a62": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 53f29ae
+        "49a17f4f2601bcc36b8e88850b3eb9649c833251": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 8411d3c
+    ]
+    let projection = resolver.projection
+    let observed = failure(FontBinding(.selector("blackletter.fraktur")))
+    guard let expected = fraktur[projection.catalogCommit] else {
+        Issue.record("Unqualified Fonts projection \(projection.catalogRevision) @ \(projection.catalogCommit): fraktur → \(String(describing: observed))")
+        return
+    }
+    #expect(projection.catalogRevision == "R1-VENDOR-R0")
+    #expect(observed == .selection("font.body", expected))
+    #expect(failure(FontBinding(.familyID("unifrakturmaguntia"))) == .selection("font.body", expected))
+    // IBM Plex Sans is source-only in every qualified projection.
+    #expect(failure(FontBinding(.selector("sans.plex"))) == .selection("font.body", .sourceOnly(familyID: "ibm-plex-sans")))
+    #expect(failure(FontBinding(.familyID("ibm-plex-sans"))) == .selection("font.body", .sourceOnly(familyID: "ibm-plex-sans")))
 }
