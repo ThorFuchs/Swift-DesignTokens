@@ -1,6 +1,15 @@
 {
-  "originHash" : "24cb6f4454f8faa7ba90fad4c7c8edee41ae9a06a8430cf4addad9b645bd424f",
+  "originHash" : "070a70b2da1bcceaf7b6e403703cf4d654ba38a89fafaa828a2319395db6c33f",
   "pins" : [
+    {
+      "identity" : "swift-asn1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-asn1.git",
+      "state" : {
+        "revision" : "298eca20ac3bff311aea140d21ee221f1cc04460",
+        "version" : "1.8.1"
+      }
+    },
     {
       "identity" : "swift-color",
       "kind" : "remoteSourceControl",
@@ -11,12 +20,20 @@
       }
     },
     {
+      "identity" : "swift-crypto",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-crypto.git",
+      "state" : {
+        "revision" : "df01f95c89b1e93435419ed15ffd51c9d98293db",
+        "version" : "5.4.0"
+      }
+    },
+    {
       "identity" : "swift-fonts",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
       "state" : {
-        "revision" : "f187d18a5e67930d69f6a75b8f280b221578a0b8",
-        "version" : "0.1.0"
+        "revision" : "4173189ef95056d3b37779f17cb385736a3fc991"
       }
     },
     {
@@ -24,8 +41,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
       "state" : {
-        "revision" : "9b8692e6d135432c44332ccc7cf2c7e75a2d1fde",
-        "version" : "0.1.0"
+        "revision" : "119a54f6582539db2d00733ba2d2c924aabbff6d"
       }
     }
   ],
