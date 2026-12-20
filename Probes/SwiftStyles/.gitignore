@@ -1,0 +1,7 @@
+.build/
+/Styles/Package.resolved
+/Baseline/Package.resolved
+/Clients/**/Package.resolved
+# Fetched by fetch-document-styles.sh (pinned in document-styles.sha256).
+Styles/Sources/DocumentStyles/
+Styles/Tests/DocumentStylesTests/

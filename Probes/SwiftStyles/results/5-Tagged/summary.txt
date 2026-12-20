@@ -1,0 +1,3 @@
+default: resolved; checkouts: Styles Swift-Color 
+FontResolution: FAILED: package 'styles' is required using a stable-version but 'styles' depends on an unstable-version package 'swift-typography'.
+mixed-semver: resolved; checkouts: StylesSemver Swift-Color Swift-Fonts Swift-Typography 

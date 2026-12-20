@@ -1,0 +1,41 @@
+{
+  "originHash" : "6e3061b2fef09d397682baf68dc59671ab4324082f445776865203913ff481fe",
+  "pins" : [
+    {
+      "identity" : "swift-color",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Color.git",
+      "state" : {
+        "revision" : "ecd39842dc2a859a720fcafe2ed3c910b4c0d585",
+        "version" : "0.1.1"
+      }
+    },
+    {
+      "identity" : "swift-designtokens",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+      "state" : {
+        "revision" : "c8b2f105cb5439fea97fb23048e5b6461308c345"
+      }
+    },
+    {
+      "identity" : "swift-fonts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "state" : {
+        "revision" : "d7ea8b18820b9f7ec47a8f9b4ada144568e5847a",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "swift-typography",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
+      "state" : {
+        "revision" : "cfbc18fd96823ea9fc1e5c36d4194dfa3b186d28",
+        "version" : "0.1.1"
+      }
+    }
+  ],
+  "version" : 3
+}

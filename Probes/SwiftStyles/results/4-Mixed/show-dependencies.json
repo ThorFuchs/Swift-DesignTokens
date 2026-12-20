@@ -1,0 +1,175 @@
+{
+  "identity": "4-mixed",
+  "name": "MixedClient",
+  "url": "<probe>/Clients/4-Mixed",
+  "version": "unspecified",
+  "path": "<probe>/Clients/4-Mixed",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "styles",
+      "name": "Swift-Styles-Probe",
+      "url": "<probe>/Styles",
+      "version": "unspecified",
+      "path": "<probe>/Styles",
+      "traits": [
+        "FontResolution"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "swift-typography",
+          "name": "Swift-Typography",
+          "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+          "version": "unspecified",
+          "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Typography",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-fonts",
+              "name": "Swift-Fonts",
+              "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+              "version": "unspecified",
+              "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Fonts",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-crypto",
+              "name": "swift-crypto",
+              "url": "https://github.com/apple/swift-crypto.git",
+              "version": "5.4.0",
+              "path": "<probe>/Clients/4-Mixed/.build/checkouts/swift-crypto",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-asn1",
+                  "name": "swift-asn1",
+                  "url": "https://github.com/apple/swift-asn1.git",
+                  "version": "1.8.1",
+                  "path": "<probe>/Clients/4-Mixed/.build/checkouts/swift-asn1",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "fontintegration",
+      "name": "FontIntegration",
+      "url": "<probe>/Clients/4-Mixed/FontIntegration",
+      "version": "unspecified",
+      "path": "<probe>/Clients/4-Mixed/FontIntegration",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "styles",
+          "name": "Swift-Styles-Probe",
+          "url": "<probe>/Styles",
+          "version": "unspecified",
+          "path": "<probe>/Styles",
+          "traits": [
+            "FontResolution"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-color",
+              "name": "Swift-Color",
+              "url": "https://github.com/ThorFuchs/Swift-Color.git",
+              "version": "0.1.1",
+              "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Color",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "swift-typography",
+              "name": "Swift-Typography",
+              "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+              "version": "unspecified",
+              "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Typography",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-fonts",
+                  "name": "Swift-Fonts",
+                  "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+                  "version": "unspecified",
+                  "path": "<probe>/Clients/4-Mixed/.build/checkouts/Swift-Fonts",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                },
+                {
+                  "identity": "swift-crypto",
+                  "name": "swift-crypto",
+                  "url": "https://github.com/apple/swift-crypto.git",
+                  "version": "5.4.0",
+                  "path": "<probe>/Clients/4-Mixed/.build/checkouts/swift-crypto",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+                    {
+                      "identity": "swift-asn1",
+                      "name": "swift-asn1",
+                      "url": "https://github.com/apple/swift-asn1.git",
+                      "version": "1.8.1",
+                      "path": "<probe>/Clients/4-Mixed/.build/checkouts/swift-asn1",
+                      "traits": [
+                        "default"
+                      ],
+                      "dependencies": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

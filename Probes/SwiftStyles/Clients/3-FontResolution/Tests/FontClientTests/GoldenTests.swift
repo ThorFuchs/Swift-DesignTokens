@@ -1,0 +1,1 @@
+../../../../Styles/Tests/DesignTokensCompatibilityTests/GoldenTests.swift

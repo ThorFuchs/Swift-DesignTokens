@@ -1,0 +1,13 @@
+Fetching <scratch>/Styles
+Fetched <scratch>/Styles (0.03s)
+Computing version for <scratch>/Styles
+Computed <scratch>/Styles at 1.0.0 (0.29s)
+Fetching https://github.com/ThorFuchs/Swift-Color.git
+[1/68] Fetching swift-color
+Fetched https://github.com/ThorFuchs/Swift-Color.git (0.55s)
+Computing version for https://github.com/ThorFuchs/Swift-Color.git
+Computed https://github.com/ThorFuchs/Swift-Color.git at 0.1.1 (0.78s)
+Creating working copy for https://github.com/ThorFuchs/Swift-Color.git
+Working copy of https://github.com/ThorFuchs/Swift-Color.git resolved at 0.1.1
+Creating working copy for <scratch>/Styles
+Working copy of <scratch>/Styles resolved at 1.0.0

@@ -1,0 +1,5 @@
+Fetching <scratch>/Styles
+Fetched <scratch>/Styles (0.03s)
+Computing version for <scratch>/Styles
+error: Dependencies could not be resolved because root depends on 'styles' 1.0.0..<2.0.0.
+'styles' >= 1.0.0 cannot be used because no versions of 'styles' match the requirement 1.0.1..<2.0.0 and package 'styles' is required using a stable-version but 'styles' depends on an unstable-version package 'swift-typography'.
