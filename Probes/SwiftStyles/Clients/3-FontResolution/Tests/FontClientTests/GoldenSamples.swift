@@ -1,0 +1,1 @@
+../../../../Golden/GoldenSamples.swift

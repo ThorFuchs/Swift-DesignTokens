@@ -1,0 +1,2 @@
+transitive: FAILED: error: exhausted attempts to resolve the dependencies graph, with the following dependencies unresolved: * 'swift-typography' from https://github.com/ThorFuchs/Swift-Typography.git 
+checkouts after transitive attempt: Swift-Color 

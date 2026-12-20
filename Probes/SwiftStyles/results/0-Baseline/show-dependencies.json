@@ -1,0 +1,101 @@
+{
+  "identity": "baseline",
+  "name": "BaselineGolden",
+  "url": "<probe>/Baseline",
+  "version": "unspecified",
+  "path": "<probe>/Baseline",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "swift-designtokens",
+      "name": "Swift-DesignTokens",
+      "url": "https://github.com/ThorFuchs/Swift-DesignTokens.git",
+      "version": "unspecified",
+      "path": "<probe>/Baseline/.build/checkouts/Swift-DesignTokens",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-typography",
+          "name": "Swift-Typography",
+          "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+          "version": "0.1.1",
+          "path": "<probe>/Baseline/.build/checkouts/Swift-Typography",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-fonts",
+              "name": "Swift-Fonts",
+              "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+              "version": "0.2.0",
+              "path": "<probe>/Baseline/.build/checkouts/Swift-Fonts",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "<probe>/Baseline/.build/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-typography",
+      "name": "Swift-Typography",
+      "url": "https://github.com/ThorFuchs/Swift-Typography.git",
+      "version": "0.1.1",
+      "path": "<probe>/Baseline/.build/checkouts/Swift-Typography",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-fonts",
+          "name": "Swift-Fonts",
+          "url": "https://github.com/ThorFuchs/Swift-Fonts.git",
+          "version": "0.2.0",
+          "path": "<probe>/Baseline/.build/checkouts/Swift-Fonts",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "swift-color",
+      "name": "Swift-Color",
+      "url": "https://github.com/ThorFuchs/Swift-Color.git",
+      "version": "0.1.1",
+      "path": "<probe>/Baseline/.build/checkouts/Swift-Color",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,38 @@
+{
+  "identity": "2-tokenreader",
+  "name": "TokenReaderClient",
+  "url": "<probe>/Clients/2-TokenReader",
+  "version": "unspecified",
+  "path": "<probe>/Clients/2-TokenReader",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "styles",
+      "name": "Swift-Styles-Probe",
+      "url": "<probe>/Styles",
+      "version": "unspecified",
+      "path": "<probe>/Styles",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swift-color",
+          "name": "Swift-Color",
+          "url": "https://github.com/ThorFuchs/Swift-Color.git",
+          "version": "0.1.1",
+          "path": "<probe>/Clients/2-TokenReader/.build/checkouts/Swift-Color",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    }
+  ]
+}
+

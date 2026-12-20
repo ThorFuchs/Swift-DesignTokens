@@ -1,0 +1,17 @@
+FontIntegration: FontIntegration
+MixedClient: ModelOnly
+MixedClient: Renderer
+Swift-Color: ColorKit
+Swift-Color: Paint
+Swift-Fonts: Fonts
+Swift-Styles-Probe: DesignTokens
+Swift-Styles-Probe: DesignTokensCore
+Swift-Styles-Probe: DocumentStyles
+Swift-Typography: Typography
+Swift-Typography: TypographyDigest
+Swift-Typography: TypographyOpenTypeCore
+swift-crypto: CCryptoBoringSSL
+swift-crypto: CXKCP
+swift-crypto: CXKCPShims
+swift-crypto: Crypto
+swift-crypto: CryptoBoringWrapper

@@ -1,0 +1,2 @@
+default: 49 tests; checkouts: Swift-Color 
+FontResolution: 57 tests; checkouts: Swift-Color Swift-Fonts Swift-Typography swift-asn1 swift-crypto 

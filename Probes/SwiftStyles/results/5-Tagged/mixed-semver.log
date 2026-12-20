@@ -1,0 +1,27 @@
+Fetching <scratch>/StylesSemver
+Fetched <scratch>/StylesSemver (0.03s)
+Computing version for <scratch>/StylesSemver
+Computed <scratch>/StylesSemver at 1.0.0 (0.27s)
+Fetching https://github.com/ThorFuchs/Swift-Color.git
+Fetching https://github.com/ThorFuchs/Swift-Typography.git
+[2/68] Fetching swift-color
+[69/397] Fetching swift-color, swift-typography
+Fetched https://github.com/ThorFuchs/Swift-Color.git (0.55s)
+Fetched https://github.com/ThorFuchs/Swift-Typography.git (0.55s)
+Computing version for https://github.com/ThorFuchs/Swift-Typography.git
+Computed https://github.com/ThorFuchs/Swift-Typography.git at 0.1.1 (0.78s)
+Fetching https://github.com/ThorFuchs/Swift-Fonts.git
+[1/1905] Fetching swift-fonts
+Fetched https://github.com/ThorFuchs/Swift-Fonts.git (6.96s)
+Computing version for https://github.com/ThorFuchs/Swift-Color.git
+Computed https://github.com/ThorFuchs/Swift-Color.git at 0.1.1 (7.20s)
+Computing version for https://github.com/ThorFuchs/Swift-Fonts.git
+Computed https://github.com/ThorFuchs/Swift-Fonts.git at 0.2.0 (0.19s)
+Creating working copy for https://github.com/ThorFuchs/Swift-Fonts.git
+Working copy of https://github.com/ThorFuchs/Swift-Fonts.git resolved at 0.2.0
+Creating working copy for <scratch>/StylesSemver
+Working copy of <scratch>/StylesSemver resolved at 1.0.0
+Creating working copy for https://github.com/ThorFuchs/Swift-Color.git
+Working copy of https://github.com/ThorFuchs/Swift-Color.git resolved at 0.1.1
+Creating working copy for https://github.com/ThorFuchs/Swift-Typography.git
+Working copy of https://github.com/ThorFuchs/Swift-Typography.git resolved at 0.1.1

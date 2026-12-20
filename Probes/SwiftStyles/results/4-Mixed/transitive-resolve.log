@@ -1,0 +1,9 @@
+Fetching https://github.com/ThorFuchs/Swift-Color.git
+[1/68] Fetching swift-color
+Fetched https://github.com/ThorFuchs/Swift-Color.git (0.50s)
+Computing version for https://github.com/ThorFuchs/Swift-Color.git
+Computed https://github.com/ThorFuchs/Swift-Color.git at 0.1.1 (0.59s)
+Creating working copy for https://github.com/ThorFuchs/Swift-Color.git
+Working copy of https://github.com/ThorFuchs/Swift-Color.git resolved at 0.1.1
+error: exhausted attempts to resolve the dependencies graph, with the following dependencies unresolved:
+* 'swift-typography' from https://github.com/ThorFuchs/Swift-Typography.git

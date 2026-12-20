@@ -1,0 +1,5 @@
+Swift-Color: ColorKit
+Swift-Color: Paint
+Swift-DesignTokens: DesignTokens
+Swift-Fonts: Fonts
+Swift-Typography: Typography
