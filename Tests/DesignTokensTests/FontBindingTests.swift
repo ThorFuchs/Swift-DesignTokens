@@ -121,6 +121,9 @@ private let cascadiaRegular = "7498d9174e5d41203ed3025415ee5a19069f4bb87b0682859
         "1596d6f5b09612328fab4e9645de18bae17cd426": .catalogOnly(familyID: "unifrakturmaguntia"),  // Fonts 3c2d246
         "a4f741a3428c8ba9ad45f51a83100c1390039a62": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 53f29ae
         "49a17f4f2601bcc36b8e88850b3eb9649c833251": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 8411d3c
+        "502e6b892fd2afaea87742686637dc2489fe58fd": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 524e89d (W22)
+        "6d96a3b469caa506ffcbc41188710e6172b652b0": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 9bebde2 (W23)
+        "3576d12a36bf21f71c040cc76f0ff9fbe98ce2c5": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts eeec3d3 (W24)
     ]
     let projection = resolver.projection
     let observed = failure(FontBinding(.selector("blackletter.fraktur")))
