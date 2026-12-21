@@ -116,25 +116,32 @@ private let cascadiaRegular = "7498d9174e5d41203ed3025415ee5a19069f4bb87b0682859
         let b = FontBindings(status: "test", bindings: ["font.body": binding])
         do { _ = try theme.resolveTypography("font.body", bindings: b, resolver: resolver); return nil } catch { return error }
     }
-    // Catalogue commit → expected selection failure for blackletter.fraktur / unifrakturmaguntia.
-    let fraktur: [String: FaceSelectionError] = [
-        "1596d6f5b09612328fab4e9645de18bae17cd426": .catalogOnly(familyID: "unifrakturmaguntia"),  // Fonts 3c2d246
-        "a4f741a3428c8ba9ad45f51a83100c1390039a62": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 53f29ae
-        "49a17f4f2601bcc36b8e88850b3eb9649c833251": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 8411d3c
-        "502e6b892fd2afaea87742686637dc2489fe58fd": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 524e89d (W22)
-        "6d96a3b469caa506ffcbc41188710e6172b652b0": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts 9bebde2 (W23)
-        "3576d12a36bf21f71c040cc76f0ff9fbe98ce2c5": .sourceOnly(familyID: "unifrakturmaguntia"),   // Fonts eeec3d3 (W24)
+    // Catalogue commit → expected selection failures for blackletter.fraktur / unifrakturmaguntia
+    // and sans.plex / ibm-plex-sans. Since Swift-Fonts 0.3.0 both are runtime families in packs
+    // (blackletter, sans) that this package does not link.
+    let source: (FaceSelectionError, FaceSelectionError) =
+        (.sourceOnly(familyID: "unifrakturmaguntia"), .sourceOnly(familyID: "ibm-plex-sans"))
+    let packed: (FaceSelectionError, FaceSelectionError) =
+        (.packNotLinked(familyID: "unifrakturmaguntia", pack: "blackletter"), .packNotLinked(familyID: "ibm-plex-sans", pack: "sans"))
+    let expectations: [String: (FaceSelectionError, FaceSelectionError)] = [
+        "1596d6f5b09612328fab4e9645de18bae17cd426": (.catalogOnly(familyID: "unifrakturmaguntia"), source.1),  // Fonts 3c2d246
+        "a4f741a3428c8ba9ad45f51a83100c1390039a62": source,   // Fonts 53f29ae
+        "49a17f4f2601bcc36b8e88850b3eb9649c833251": source,   // Fonts 8411d3c
+        "502e6b892fd2afaea87742686637dc2489fe58fd": source,   // Fonts 524e89d (W22)
+        "6d96a3b469caa506ffcbc41188710e6172b652b0": source,   // Fonts 9bebde2 (W23)
+        "3576d12a36bf21f71c040cc76f0ff9fbe98ce2c5": source,   // Fonts eeec3d3 (W24)
+        "b129f74a8e6085cc4c61d678653e1c6ddad8aee3": packed,   // Fonts 0.3.0
+        "2631dc216c8e21182fac8f427bc725b940acaa2a": packed,   // Fonts 0.3.1 (Comfortaa)
     ]
     let projection = resolver.projection
     let observed = failure(FontBinding(.selector("blackletter.fraktur")))
-    guard let expected = fraktur[projection.catalogCommit] else {
-        Issue.record("Unqualified Fonts projection \(projection.catalogRevision) @ \(projection.catalogCommit): fraktur → \(String(describing: observed))")
+    guard let (fraktur, plex) = expectations[projection.catalogCommit] else {
+        Issue.record("Unqualified Fonts projection \(projection.catalogRevision) @ \(projection.catalogCommit): fraktur → \(String(describing: observed)); plex → \(String(describing: failure(FontBinding(.selector("sans.plex")))))")
         return
     }
     #expect(projection.catalogRevision == "R1-VENDOR-R0")
-    #expect(observed == .selection("font.body", expected))
-    #expect(failure(FontBinding(.familyID("unifrakturmaguntia"))) == .selection("font.body", expected))
-    // IBM Plex Sans is source-only in every qualified projection.
-    #expect(failure(FontBinding(.selector("sans.plex"))) == .selection("font.body", .sourceOnly(familyID: "ibm-plex-sans")))
-    #expect(failure(FontBinding(.familyID("ibm-plex-sans"))) == .selection("font.body", .sourceOnly(familyID: "ibm-plex-sans")))
+    #expect(observed == .selection("font.body", fraktur))
+    #expect(failure(FontBinding(.familyID("unifrakturmaguntia"))) == .selection("font.body", fraktur))
+    #expect(failure(FontBinding(.selector("sans.plex"))) == .selection("font.body", plex))
+    #expect(failure(FontBinding(.familyID("ibm-plex-sans"))) == .selection("font.body", plex))
 }
