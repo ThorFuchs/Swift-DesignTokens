@@ -16,9 +16,8 @@ let package = Package(
         .library(name: "DesignTokens", targets: ["DesignTokens"]),
     ],
     dependencies: [
-        // CT-D01 Wave 2 candidate: Swift-Typography with the public FaceResolver (CT-T01F/H/I), which pins
-        // Swift-Fonts 8411d3c. Revision pin for integration only; return to semver after the release train.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "119a54f6582539db2d00733ba2d2c924aabbff6d"),
+        // Swift-Typography 0.3.0 (public FaceResolver, Swift-Fonts 0.3.x).
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
     ],
     targets: [
